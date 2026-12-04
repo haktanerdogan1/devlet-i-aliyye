@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shorts Yapım Masası</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@600;800&family=Instrument+Sans:wght@400;500;600&display=swap">
+<style>
+/* VOICE work: a production office that runs several Shorts channels
+   IDEA the storyboard wall of a studio: vertical 9:16 cards pinned in stage columns
+   PICTURE the band itself, each item a phone-shaped card carrying its hook as on-screen text
+   COLOUR white / black, vermilion for what waits on the owner; night vermilion on #120d0b
+   TYPE Sofia Sans Condensed 800 for display, Instrument Sans for text
+   LAYOUT black head band with team strip; tabs; full-width band of stage columns, sideways scroll on phones */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#120d0b);--ink:light-dark(#111111,#f3eee9);--mut:light-dark(#5d5853,#a89f97);--line:light-dark(#e3dfdb,#2e2622);--soft:light-dark(#f5f3f1,#1c1512);--card:light-dark(#ffffff,#1a1310);--hot:light-dark(#e63e12,#ff6a3d);--hotsoft:light-dark(#fff0ea,#2b1610);--head:#0f0d0c;--headink:#f4efe9;--ok:light-dark(#1d7a46,#5fd08f);--warn:light-dark(#9a6a00,#e8b84a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(22px,3vw,40px);padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:"Sofia Sans Condensed",Impact,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,5vw,52px);font-weight:800}
+h2{font-size:28px;font-weight:800}
+h3{font-size:20px;font-weight:600}
+.head{background:var(--head);color:var(--headink)}
+.head .top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:end}
+.head p{margin:8px 0 0;color:#b9b0a8;max-width:60ch}
+.figs{display:flex;gap:26px;flex-wrap:wrap}
+.fig1 b{display:block;font:800 clamp(34px,5vw,48px)/1 "Sofia Sans Condensed",sans-serif}
+.fig1 span{font-size:14px;color:#b9b0a8;white-space:nowrap}
+.fig1.hot b{color:#ff6a3d}
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:24px}
+.ag{border:1px solid #34302c;border-radius:6px;padding:12px;display:flex;flex-direction:column;gap:6px;background:#181514}
+.ag .r{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.ag h3{color:#fff}
+.ag .role{font-size:14px;color:#b9b0a8}
+.ag .sum{font-size:14px;color:#e2dbd4;flex:1}
+.ag .meta{font-size:13px;color:#8f877f}
+.ag button{align-self:flex-start}
+.dot{font-size:13px;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+.dot::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.s-calisiyor{color:#5fd08f}.s-bosta{color:#8f877f}.s-hata{color:#ff6a3d}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.tabs .in{display:flex;gap:4px;overflow-x:auto;padding:0 max(4vw,16px)}
+nav.tabs a{flex:none;padding:14px 14px 12px;color:var(--mut);text-decoration:none;font-weight:600;border-bottom:3px solid transparent}
+nav.tabs a[aria-current=page]{color:var(--ink);border-color:var(--hot)}
+nav.tabs a:focus-visible{outline:2px solid var(--hot);outline-offset:-2px}
+.view[hidden]{display:none}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.chip{font:600 14px "Instrument Sans",sans-serif;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:8px 14px;min-height:40px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.sw{width:10px;height:10px;border-radius:50%;flex:none}
+.wall{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(166px,1fr);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
+.col{scroll-snap-align:start;background:var(--soft);border-radius:8px;padding:10px;display:flex;flex-direction:column;gap:10px;min-height:420px}
+.col.me{background:var(--hotsoft);outline:2px solid var(--hot)}
+.col header{display:flex;justify-content:space-between;align-items:baseline;gap:6px}
+.col header h3{font-size:19px}
+.col header small{color:var(--mut);font-size:13px}
+.col .n{font:800 22px "Sofia Sans Condensed",sans-serif}
+.tile{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:46px minmax(0,1fr);gap:8px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px}
+.tile:hover{border-color:var(--ink)}
+.tile:focus-visible{outline:2px solid var(--hot);outline-offset:2px}
+.phone{aspect-ratio:9/16;border-radius:7px;background:#151210;color:#fff;padding:6px 5px;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}
+.phone::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--c)}
+.phone span{font:800 8px/1.1 "Sofia Sans Condensed",sans-serif;text-align:center;overflow:hidden;display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical}
+.tile b{font-weight:600;font-size:15px;line-height:1.3;display:block}
+.tile small{color:var(--mut);font-size:13px;display:block;margin-top:4px}
+.tile .flag{color:var(--hot);font-weight:600}
+.empty{color:var(--mut);border:1px dashed var(--line);border-radius:8px;padding:14px;font-size:15px}
+.col .empty{font-size:14px;padding:10px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}.head .top{grid-template-columns:minmax(0,1fr)}}
+form{display:flex;flex-direction:column;gap:10px}
+label{font-weight:600;font-size:14px;display:flex;flex-direction:column;gap:4px}
+input,textarea,select{font:16px "Instrument Sans",sans-serif;color:var(--ink);background:var(--card);border:1px solid color-mix(in srgb,var(--ink) 30%,transparent);border-radius:6px;padding:10px;width:100%}
+textarea{min-height:96px;resize:vertical}
+input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--hot);outline-offset:2px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.chk{flex-direction:row;align-items:center;gap:8px;font-weight:500}
+.chk input{width:20px;height:20px}
+button{font:600 15px "Instrument Sans",sans-serif;background:var(--ink);color:var(--bg);border:1px solid var(--ink);border-radius:6px;padding:10px 16px;min-height:44px;cursor:pointer}
+button.hot{background:var(--hot);border-color:var(--hot);color:#fff}
+button.gh{background:transparent;color:inherit;border-color:currentColor;opacity:.85}
+button.sm{min-height:36px;padding:6px 12px;font-size:14px}
+button:disabled{opacity:.45;cursor:default}
+.list{display:flex;flex-direction:column}
+.it{border-top:1px solid var(--line);padding:12px 0;display:flex;flex-direction:column;gap:4px}
+.it p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.it .m{font-size:13px;color:var(--mut)}
+.reply{border-left:3px solid var(--hot);padding-left:10px;color:var(--mut)}
+.st{font-size:13px;font-weight:600;white-space:nowrap}
+.st-bekliyor{color:var(--warn)}.st-bitti{color:var(--ok)}.st-hata,.st-reddedildi{color:var(--hot)}.st-alindi{color:var(--warn)}
+.chs{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.ch{border:1px solid var(--line);border-radius:8px;padding:14px;display:flex;flex-direction:column;gap:6px;background:var(--card)}
+.ch .r{display:flex;gap:8px;align-items:center;justify-content:space-between}
+.ch p{margin:0;font-size:15px}
+.ch .m{font-size:13px;color:var(--mut)}
+.note{min-height:1.4em;font-size:14px;color:var(--warn)}
+.drawer{position:fixed;inset:0;z-index:20;display:flex;justify-content:flex-end;background:rgba(10,8,7,.45)}
+.drawer[hidden]{display:none}
+.sheet{background:var(--bg);width:min(640px,100%);height:100%;overflow-y:auto;padding:22px max(18px,env(safe-area-inset-right,0px)) 40px 22px;display:flex;flex-direction:column;gap:14px}
+.sheet .r{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.fld{border-top:1px solid var(--line);padding-top:10px}
+.fld .h{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:600;font-size:14px;color:var(--mut)}
+.fld pre{margin:6px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.55 "Instrument Sans",sans-serif}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.small{font-size:13px;color:var(--mut)}
+@media(max-width:600px){.wall{grid-auto-columns:82%}.figs{gap:18px}}
+@media(prefers-reduced-motion:no-preference){.sheet{animation:in .18s ease-out}@keyframes in{from{transform:translateX(24px);opacity:.6}}}
+</style>
+</head>
+<body>
+<header class="head band">
+  <div class="in">
+    <div class="top">
+      <div><h1>Shorts Yapım Masası</h1><p>Beş ajanlı sosyal medya ekibi. Kanalları siz tanımlarsınız, komutu yazarsınız; ekip fikirden yüklemeye kadar götürür, yayından önce onayınızı bekler.</p></div>
+      <div class="figs" id="figs"></div>
+    </div>
+    <div class="team" id="team"><div class="empty">Ekip yükleniyor…</div></div>
+  </div>
+</header>
+<nav class="tabs" aria-label="Bölümler"><div class="in">
+  <a href="#bant" data-v="bant">Üretim bandı</a><a href="#kanallar" data-v="kanallar">Kanallar</a><a href="#komut" data-v="komut">Komut ver</a><a href="#defter" data-v="defter">Faaliyet defteri</a>
+</div></nav>
+<main>
+<section class="band view" id="v-bant"><div class="in">
+  <div class="bar" id="chf"></div>
+  <div class="wall" id="wall"></div>
+  <p class="small">Kırmızı sütun sizi bekleyen işler. Bir karta dokunun: senaryo, açıklama ve etiketleri görür, onaylar ya da düzeltme istersiniz.</p>
+</div></section>
+<section class="band view" id="v-kanallar" hidden><div class="in two">
+  <div><h2>Kanallar</h2><p class="small">Her kanalın konusu, kitlesi ve tonu ekibin bütün işini yönlendirir. Ne kadar ayrıntı, o kadar isabet.</p><div class="chs" id="chs"></div></div>
+  <form id="chform" autocomplete="off"><h2 id="chft">Kanal ekle</h2>
+    <label>Kanal adı<input id="c-name" required maxlength="80" placeholder="Örn: Gece Tarihi"></label>
+    <label>Konu ve niş<textarea id="c-topic" required maxlength="800" placeholder="Örn: Osmanlı ve Avrupa tarihinden az bilinen 40 saniyelik olaylar"></textarea></label>
+    <div class="row"><label>Hedef kitle<input id="c-aud" maxlength="200" placeholder="Örn: 18–34, tarih meraklısı"></label>
+      <label>Ton<input id="c-tone" maxlength="120" placeholder="Örn: merak uyandıran, sakin anlatıcı"></label></div>
+    <div class="row"><label>Dil<select id="c-lang"><option>Türkçe</option><option>İngilizce</option><option>Almanca</option><option>Arapça</option><option>İspanyolca</option></select></label>
+      <label>Haftada kaç Short<input id="c-cad" type="number" min="1" max="21" value="5"></label></div>
+    <label>Yüz / ses tercihi<select id="c-face"><option value="yuzsuz-ses">Yüz yok, yapay ses anlatımı</option><option value="yuzsuz-kendi-ses">Yüz yok, kendi sesim</option><option value="yuzlu">Kameraya konuşan (ben çekerim)</option><option value="metin">Yalnız ekran yazısı + müzik</option></select></label>
+    <label>Kanal bağlantısı (isteğe bağlı)<input id="c-url" type="url" maxlength="200" placeholder="https://www.youtube.com/@..."></label>
+    <label>Kaçınılacaklar ve kurallar<textarea id="c-rules" maxlength="800" placeholder="Örn: siyaset yok, küfür yok, telifli müzik yok"></textarea></label>
+    <label class="chk"><input type="checkbox" id="c-act" checked> Kanal etkin (ekip bu kanala içerik üretir)</label>
+    <div class="acts"><button id="c-save" class="hot">Kanalı kaydet</button><button type="button" class="gh" id="c-cancel" hidden>Vazgeç</button></div>
+    <div class="note" id="chnote"></div>
+  </form>
+</div></section>
+<section class="band view" id="v-komut" hidden><div class="in two">
+  <form id="cf"><h2>Komut ver</h2>
+    <label>Ne yapılsın?<textarea id="cmd" required maxlength="3000" placeholder="Örn: Gece Tarihi kanalı için gelecek haftanın 5 Short'unu planla ve senaryolarını yaz."></textarea></label>
+    <div class="row"><label>Kime<select id="to"><option value="hepsi">Bütün ekip</option></select></label>
+      <label>Kanal<select id="cch"><option value="">Kanal fark etmez</option></select></label></div>
+    <label class="chk"><input type="checkbox" id="now" checked> Hemen başlat (ajanı şimdi uyandır)</label>
+    <div class="acts"><button id="send" class="hot">Komutu gönder</button></div>
+    <div class="note" id="note"></div>
+  </form>
+  <div><h2>Komutlar</h2><div class="list" id="cmds"><div class="empty">Henüz komut yok.</div></div></div>
+</div></section>
+<section class="band view" id="v-defter" hidden><div class="in">
+  <h2>Faaliyet defteri</h2><div class="list" id="log"><div class="empty">Ajanlar çalıştıkça yaptıkları buraya düşer.</div></div>
+</div></section>
+</main>
+<div class="drawer" id="dr" hidden><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="d-t" id="sheet"></div></div>
+<script>
+{
+const $=i=>document.getElementById(i);
+const e=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const STAGES=[['fikir','Fikir','stratejist'],['senaryo','Senaryo','senarist'],['yapim','Yapım','yapimci'],['inceleme','İnceleme','editor'],['onay','Onayınızda','siz'],['hazir','Yüklemeye hazır','yayinci'],['yayinda','Yayında','stratejist']];
+const SN=Object.fromEntries(STAGES.map(s=>[s[0],s[1]]));
+const COLORS=['#ff4a1c','#2f6fed','#0f9d6b','#b04fd1','#e0a400','#00a3b8','#d63c7a'];
+const CST={bekliyor:'bekliyor',alindi:'alındı',bitti:'bitti',hata:'hata',reddedildi:'reddedildi'};
+const AST={calisiyor:'çalışıyor',bosta:'boşta',hata:'hata'};
+const FIELDS=[['hook','İlk 3 saniye (kanca)'],['script','Senaryo'],['onscreen','Ekran yazıları'],['voiceover','Seslendirme metni'],['shots','Çekim / görsel listesi'],['assets','Üretilen dosyalar'],['title','YouTube başlığı'],['description','Açıklama'],['tags','Etiketler'],['pinned','Sabit yorum'],['review','Editör notu'],['userNote','Sizin notunuz'],['videoUrl','Video bağlantısı']];
+let db=null,mcp=null,agents={},channels={},content=[],cmds=[],logs=[],filter='',editCh=null,openId=null;
+const when=t=>{if(!t)return'—';const d=new Date(t);return isNaN(d)?e(t):d.toLocaleString('tr-TR',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'})};
+const chColor=id=>channels[id]?.color||'#888';
+const note=(id,m)=>{$(id).textContent=m};
+const stamp=()=>new Date().toISOString();
+
+function views(){const v=(location.hash||'#bant').slice(1);const ok=['bant','kanallar','komut','defter'].includes(v)?v:'bant';
+  document.querySelectorAll('.view').forEach(s=>s.hidden=s.id!=='v-'+ok);
+  document.querySelectorAll('nav.tabs a').forEach(a=>{if(a.dataset.v===ok)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});}
+addEventListener('hashchange',views);views();
+
+function drawFigs(){const c=k=>content.filter(x=>x.stage===k).length;
+  const live=content.filter(x=>x.stage!=='arsiv').length;
+  $('figs').innerHTML=[[c('onay'),'onayınızı bekliyor',1],[c('hazir'),'yüklemeye hazır'],[live,'banttaki iş'],[Object.values(channels).filter(x=>x.active!==false).length,'etkin kanal']]
+    .map(([n,l,h])=>`<div class="fig1${h&&n?' hot':''}"><b>${n}</b><span>${l}</span></div>`).join('');}
+
+function drawTeam(){const a=Object.values(agents).sort((x,y)=>(x.order||0)-(y.order||0));
+  if(!a.length){$('team').innerHTML='<div class="empty">Ekip henüz kurulmadı.</div>';return}
+  $('team').innerHTML=a.map(g=>`<article class="ag"><div class="r"><h3>${e(g.name)}</h3><span class="dot s-${e(g.status||'bosta')}">${AST[g.status]||e(g.status||'boşta')}</span></div>
+   <div class="role">${e(g.role)}</div><div class="sum">${e(g.summary||'Henüz rapor yok.')}</div><div class="meta">Son çalışma: ${when(g.last)}</div>
+   ${g.triggerId?`<button class="gh sm" data-run="${e(g.id)}" ${mcp?'':'disabled title="Bağlayıcı bu görünümde kullanılamıyor"'}>Şimdi çalıştır</button>`:''}</article>`).join('');
+  const cur=$('to').value;$('to').innerHTML='<option value="hepsi">Bütün ekip</option>'+a.map(g=>`<option value="${e(g.id)}">${e(g.name)}</option>`).join('');$('to').value=cur||'hepsi';}
+
+function drawChannels(){const list=Object.values(channels).sort((x,y)=>(x.createdAt||'').localeCompare(y.createdAt||''));
+  $('chf').innerHTML=`<button class="chip" data-f="" aria-pressed="${!filter}">Bütün kanallar</button>`+list.map(c=>`<button class="chip" data-f="${e(c.id)}" aria-pressed="${filter===c.id}"><span class="sw" style="background:${e(c.color)}"></span>${e(c.name)}</button>`).join('');
+  $('chs').innerHTML=list.length?list.map(c=>`<article class="ch"><div class="r"><h3><span class="sw" style="background:${e(c.color)};display:inline-block;margin-right:8px"></span>${e(c.name)}</h3><span class="st ${c.active===false?'st-hata':'st-bitti'}">${c.active===false?'durduruldu':'etkin'}</span></div>
+     <p>${e(c.topic)}</p><div class="m">${e([c.audience,c.tone,c.lang,(c.cadence||'?')+' Short/hafta'].filter(Boolean).join(' · '))}</div>
+     ${c.pillars?`<div class="m">İçerik sütunları: ${e(c.pillars)}</div>`:''}
+     <div class="m">${content.filter(x=>x.channelId===c.id&&x.stage!=='arsiv').length} iş bantta · ${content.filter(x=>x.channelId===c.id&&x.stage==='yayinda').length} yayında</div>
+     <div class="acts"><button class="gh sm" data-ed="${e(c.id)}">Düzenle</button></div></article>`).join(''):'<div class="empty">Henüz kanal yok. Sağdaki formdan 4–5 kanalınızı ekleyin; ekip ilk turunda her biri için strateji çıkarır.</div>';
+  const cur=$('cch').value;$('cch').innerHTML='<option value="">Kanal fark etmez</option>'+list.map(c=>`<option value="${e(c.id)}">${e(c.name)}</option>`).join('');$('cch').value=cur;}
+
+function drawWall(){const items=content.filter(x=>x.stage!=='arsiv'&&(!filter||x.channelId===filter));
+  $('wall').innerHTML=STAGES.map(([k,label,own])=>{const its=items.filter(x=>x.stage===k).sort((a,b)=>(b.updatedAt||'').localeCompare(a.updatedAt||''));
+    return `<section class="col${k==='onay'?' me':''}"><header><div><h3>${label}</h3><small>${own==='siz'?'Siz':e(agents[own]?.name||own)}</small></div><span class="n">${its.length}</span></header>
+    ${its.length?its.map(x=>`<button class="tile" data-open="${e(x.id)}"><div class="phone" style="--c:${e(chColor(x.channelId))}"><span>${e(x.hook||x.title||'…')}</span></div>
+      <div><b>${e(x.title||'Başlıksız')}</b><small>${e(channels[x.channelId]?.name||'Kanalsız')}</small>${x.userNote&&k!=='onay'?'<small class="flag">Düzeltme istendi</small>':''}<small>${when(x.updatedAt)}</small></div></button>`).join('')
+      :`<div class="empty">${k==='onay'?'Onay bekleyen iş yok.':'Boş.'}</div>`}</section>`}).join('');
+  drawFigs();}
+
+function drawCmds(){$('cmds').innerHTML=cmds.length?cmds.map(c=>`<div class="it"><div class="m">${when(c.ts)} · ${e(c.to==='hepsi'?'bütün ekip':(agents[c.to]?.name||c.to))}${c.channelId?' · '+e(channels[c.channelId]?.name||''):''} · <span class="st st-${e(c.status)}">${CST[c.status]||e(c.status)}</span></div><p>${e(c.text)}</p>${c.reply?`<p class="reply">${e(c.reply)}</p>`:''}</div>`).join(''):'<div class="empty">Henüz komut yok.</div>';}
+function drawLog(){$('log').innerHTML=logs.length?logs.map(l=>`<div class="it"><div class="m">${when(l.ts)} · ${e(agents[l.agent]?.name||l.agent)}</div><p>${e(l.text)}</p></div>`).join(''):'<div class="empty">Ajanlar çalıştıkça yaptıkları buraya düşer.</div>';}
+
+function openItem(id){const x=content.find(c=>c.id===id);if(!x)return;openId=id;
+  const k=x.stage;
+  $('sheet').innerHTML=`<div class="r"><div><div class="small">${e(channels[x.channelId]?.name||'Kanalsız')} · ${e(SN[k]||k)}</div><h2 id="d-t">${e(x.title||'Başlıksız')}</h2></div><button class="gh sm" id="d-x">Kapat</button></div>
+   ${FIELDS.filter(([f])=>x[f]).map(([f,l])=>`<div class="fld"><div class="h">${l}<button class="gh sm" data-copy="${f}">Kopyala</button></div><pre>${f==='videoUrl'&&/^https:\/\//.test(x[f])?`<a href="${e(x[f])}">${e(x[f])}</a>`:e(x[f])}</pre></div>`).join('')||'<div class="empty">Henüz içerik yazılmadı.</div>'}
+   ${x.publishAt?`<div class="small">Planlanan yayın: ${when(x.publishAt)}</div>`:''}
+   <div class="fld"><label>Ekibe not (düzeltme isterken ne değişsin?)<textarea id="d-note" maxlength="2000"></textarea></label></div>
+   <div class="acts">${k==='onay'?'<button class="hot" data-act="ok">Onayla, yüklemeye gönder</button>':''}
+     <button data-act="rev">Düzeltme iste</button>${k!=='yayinda'?'<button class="gh" data-act="arc">Arşive kaldır</button>':''}</div>
+   <div class="note" id="d-n"></div><div class="small">Son değişiklik ${when(x.updatedAt)} · ${e(agents[x.owner]?.name||x.owner||'')}</div>`;
+  $('dr').hidden=false;$('d-x').focus();}
+function closeItem(){$('dr').hidden=true;openId=null;}
+$('dr').addEventListener('click',ev=>{if(ev.target===$('dr')||ev.target.id==='d-x')closeItem()});
+addEventListener('keydown',ev=>{if(ev.key==='Escape'&&!$('dr').hidden)closeItem()});
+
+async function fire(ids){if(!mcp)return'Bağlayıcı kullanılamıyor; ajan kendi turunda alacak.';const out=[];
+  for(const id of ids){const g=agents[id];if(!g?.triggerId)continue;
+    try{await mcp.callTool('Claude Code Remote','fire_trigger',{trigger_id:g.triggerId});out.push(g.name+' uyandırıldı')}
+    catch(x){const c=x.code;out.push(g.name+': '+(c==='server_not_connected'?'Claude Code bağlayıcısı bağlı değil':c==='approval_required'||c==='cancelled'?'başlatma izni verilmedi':c==='needs_reauth'?'bağlayıcıyı yeniden bağlayın':c==='blocked_by_policy'||c==='not_in_manifest'?'buradan başlatma kapalı':'başlatılamadı ('+(c||x.message)+')'))}}
+  return out.join(' · ');}
+
+$('sheet').addEventListener('click',async ev=>{const cp=ev.target.closest('[data-copy]');const x=content.find(c=>c.id===openId);if(!x)return;
+  if(cp){try{await navigator.clipboard.writeText(x[cp.dataset.copy]||'');cp.textContent='Kopyalandı'}catch{cp.textContent='Kopyalanamadı'}return}
+  const b=ev.target.closest('[data-act]');if(!b||!db)return;const n=$('d-note').value.trim();const a=b.dataset.act;
+  if(a==='rev'&&!n){note('d-n','Düzeltme için ne değişmesi gerektiğini nota yazın.');return}
+  const back={fikir:'fikir',senaryo:'senaryo',yapim:'senaryo',inceleme:'senaryo',onay:'senaryo',hazir:'senaryo',yayinda:'yayinda'}[x.stage]||'senaryo';
+  const patch=a==='ok'?{stage:'hazir',owner:'yayinci',userNote:n||''}:a==='rev'?{stage:back,owner:STAGES.find(s=>s[0]===back)[2],userNote:n}:{stage:'arsiv'};
+  patch.updatedAt=stamp();b.disabled=true;
+  try{await db.collection('content').doc(x.id).update(patch);
+    await db.collection('log').add({agent:'siz',ts:stamp(),text:(a==='ok'?'Onaylandı: ':a==='rev'?'Düzeltme istendi: ':'Arşive kaldırıldı: ')+(x.title||x.id)+(n?' — '+n:''),contentId:x.id});
+    const msg=a==='arc'?'':await fire([patch.owner]);note('d-n','Kaydedildi. '+msg);setTimeout(closeItem,1400)}
+  catch(err){b.disabled=false;note('d-n',err.code==='not_granted'?'Bu sayfada yazma izniniz yok.':'Kaydedilemedi: '+(err.code||err.message))}});
+
+document.body.addEventListener('click',async ev=>{const t=ev.target.closest('[data-open],[data-f],[data-ed],[data-run]');if(!t)return;
+  if(t.dataset.open)openItem(t.dataset.open);
+  else if(t.dataset.f!==undefined){filter=t.dataset.f;drawChannels();drawWall()}
+  else if(t.dataset.ed){const c=channels[t.dataset.ed];editCh=c.id;$('chft').textContent='Kanalı düzenle';$('c-cancel').hidden=false;
+    $('c-name').value=c.name||'';$('c-topic').value=c.topic||'';$('c-aud').value=c.audience||'';$('c-tone').value=c.tone||'';$('c-lang').value=c.lang||'Türkçe';$('c-cad').value=c.cadence||5;$('c-face').value=c.face||'yuzsuz-ses';$('c-url').value=c.url||'';$('c-rules').value=c.rules||'';$('c-act').checked=c.active!==false;$('c-name').focus()}
+  else if(t.dataset.run){t.disabled=true;t.textContent='Başlatılıyor…';const m=await fire([t.dataset.run]);t.textContent='Şimdi çalıştır';t.disabled=false;note('note',m);location.hash='#komut'}});
+
+function resetCh(){editCh=null;$('chform').reset();$('chft').textContent='Kanal ekle';$('c-cancel').hidden=true;$('c-cad').value=5}
+$('c-cancel').addEventListener('click',resetCh);
+$('chform').addEventListener('submit',async ev=>{ev.preventDefault();if(!db)return;
+  const url=$('c-url').value.trim();
+  const d={name:$('c-name').value.trim(),topic:$('c-topic').value.trim(),audience:$('c-aud').value.trim(),tone:$('c-tone').value.trim(),lang:$('c-lang').value,cadence:Math.max(1,Math.min(21,+$('c-cad').value||5)),face:$('c-face').value,url:/^https:\/\//.test(url)?url:'',rules:$('c-rules').value.trim(),active:$('c-act').checked,updatedAt:stamp()};
+  $('c-save').disabled=true;
+  try{if(editCh)await db.collection('channels').doc(editCh).update(d);
+    else{d.createdAt=stamp();d.color=COLORS[Object.keys(channels).length%COLORS.length];d.pillars='';await db.collection('channels').add(d)}
+    note('chnote',editCh?'Kanal güncellendi.':'Kanal eklendi. Stratejiste bu kanal için plan çıkarmasını "Komut ver" sekmesinden söyleyebilirsiniz.');resetCh()}
+  catch(x){note('chnote',x.code==='not_granted'?'Bu sayfada yazma izniniz yok.':'Kaydedilemedi: '+(x.code||x.message))}
+  $('c-save').disabled=false});
+
+$('cf').addEventListener('submit',async ev=>{ev.preventDefault();const text=$('cmd').value.trim();if(!text||!db)return;$('send').disabled=true;
+  const to=$('to').value;
+  try{await db.collection('commands').add({text,to,channelId:$('cch').value,ts:stamp(),status:'bekliyor',reply:''});$('cmd').value='';
+    let m='Komut kaydedildi.';
+    if($('now').checked){const ids=to==='hepsi'?['stratejist']:[to];m+=' '+await fire(ids);if(to==='hepsi')m+=' (Bütün ekibe giden komutu stratejist dağıtır.)'}
+    note('note',m)}
+  catch(x){note('note',x.code==='not_granted'?'Bu sayfada yazma izniniz yok.':'Komut kaydedilemedi: '+(x.code||x.message))}
+  $('send').disabled=false});
+
+drawWall();drawFigs();
+(async()=>{
+  const t=setTimeout(()=>{if(!db){$('team').innerHTML='<div class="empty">Veri deposuna bağlanılamadı. Sayfayı claude.ai içinde, oturum açmış olarak açın.</div>';$('send').disabled=true;$('c-save').disabled=true}},10000);
+  const cl=window.claude;if(!cl?.use)return;
+  db=await cl.use('db');if(!db)return;clearTimeout(t);
+  cl.use('mcp').then(m=>{mcp=m;drawTeam()});
+  const err=w=>x=>note('note',w+' okunamadı: '+(x.code||x.message));
+  db.collection('agents').onSnapshot(s=>{agents={};s.docs.forEach(d=>agents[d.id]={id:d.id,...d.data()});drawTeam();drawWall();drawCmds();drawLog()},err('Ekip'));
+  db.collection('channels').onSnapshot(s=>{channels={};s.docs.forEach(d=>channels[d.id]={id:d.id,...d.data()});drawChannels();drawWall();drawCmds()},err('Kanallar'));
+  db.collection('content').orderBy('updatedAt','desc').limit(300).onSnapshot(s=>{content=s.docs.map(d=>({id:d.id,...d.data()}));drawWall();drawChannels();if(openId&&!$('dr').hidden)openItem(openId)},err('Bant'));
+  db.collection('commands').orderBy('ts','desc').limit(40).onSnapshot(s=>{cmds=s.docs.map(d=>({id:d.id,...d.data()}));drawCmds()},err('Komutlar'));
+  db.collection('log').orderBy('ts','desc').limit(80).onSnapshot(s=>{logs=s.docs.map(d=>d.data());drawLog()},err('Defter'));
+})();
+}
+</script>
+</body>
+</html>
