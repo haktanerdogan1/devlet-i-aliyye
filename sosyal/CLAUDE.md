@@ -47,7 +47,8 @@ yapılacağı açıkça yazılır. `userNote` doluysa sahibi düzeltme istemişt
    her ajan için `to: <ajan>` yeni komut yazar, sonra kendi komutunu `bitti` yapar.
 3. Komut yoksa bantta `owner` senin olan en eski işi al.
 4. İşi becerilerine göre yap (`sosyal/EKIP.md`). Tur başına küçük ama bitmiş iş: bir senaryo, bir paket, bir inceleme.
-   Bir tur en fazla 5 `content` belgesine dokunur.
+   Bir tur en fazla 5 `content` belgesine dokunur. İstisna (sahibinin onayıyla, 4 Ara 2026): stratejist yalnız
+   yeni `fikir` kartı açarken turda en fazla 15 kart açabilir; diğer aşamalarda sınır 5 kalır.
 5. Sonuç: komuta `status: "bitti"` ve kısa Türkçe `reply`; `log` satırı; `agents/<kimliğin>` →
    `status: "bosta"`, `last`, `summary` (bir cümle, ne yaptın, ne kaldı).
 6. Bir sonraki aşamanın sahibini uyandırmak istersen `fire_trigger` ile onun `triggerId`'sini çalıştırabilirsin.
