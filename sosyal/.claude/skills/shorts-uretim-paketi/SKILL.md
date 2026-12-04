@@ -27,7 +27,31 @@ description: "Bir Shorts senaryosunu üretilebilir pakete çevirme: seslendirme 
 - Son sahne ilk sahneye bağlansın (döngü).
 - **Kapak karesi**: listeden bir sahne seç ve neden seçtiğini yaz (Shorts kapağı videodan bir kare olur).
 
-## Görsel üretim
+## Geçerli üretim yöntemi: yerel bant (sahibinin kalıcı kuralı, 4 Ara 2026)
+Nim kullanılmıyor; görsel üretim istemi yazma. Videoyu sahibinin bilgisayarındaki Claude Code oturumu üretir:
+PIL ile kare kare animasyonlu grafik (1080×1920, 30 fps; sayaçlar, takım renkleri, zoom/flash vurgu,
+kelime kelime altyazı) + Chatterbox yerel yapay ses + sahibinin müzik klasörü (müzik sesin altında kısılır).
+Bulut ajanı render etmez, ses üretmez. Yapımcının her iş için yazdığı paket:
+
+1. `voiceover`: seslendirme metni, **tüm sayılar yazıyla** (ör. "on yedi puan"). 50–60 sn, ~110–130 kelime.
+2. Okunuş listesi (`voiceover` sonunda "OKUNUŞ:" başlığı): yabancı isimlerin Türkçe okunuşu
+   (ör. `Icardi → İkardi`). Ekranda asıl yazım kalır.
+3. `shots`: sahne listesi. Her sahne bir satır:
+   ```
+   #1 [0.0–4.0] TÜR: big | EKRAN: "17" + "90+ golleri" | RENK: <takım> | PUNCH: "silinir" | KAYNAK: #K1,#K2
+   ```
+   Tür şunlardan biri: `big, trio, bars, pairs, vs, slam, shelf, cards, medals, score, question`.
+   Ekrandaki her rakam ve etiket yazılır; vurgu (punch) kelimesi seslendirmedeki kelimeyle aynıdır.
+4. Müzik ruh hali (ör. "gergin, düşük tempolu elektronik"). Dosya adını yerel oturum seçer.
+5. Kaynaklar (`shots` sonunda "KAYNAKLAR:"): her rakam için iki bağımsız kaynak. Kaynağı bilinmiyorsa
+   rakam `[DOĞRULA: …]` ile işaretlenir, uydurulmaz.
+6. `assets`: "Yerel bantta üretilecek (PIL + Chatterbox). Bulutta dosya yok." Sahte bağlantı yazma.
+
+Kanal kuralları: Doksan Ötesi'nde maç/lig görüntüsü, kulüp logosu, oyuncu fotoğrafı yok; yalnız özgün grafik.
+Yerel yapay ses kullanıldığı için `review` alanına "Yapay ses: beyan gerekip gerekmediğini editör değerlendirsin" notu düşülür.
+Kapak karesi: genellikle `big` ya da `vs` sahnesi; seçimi ve nedenini `shots` sonuna yaz.
+
+## Görsel üretim (eski yöntem, yalnız sahibi yeniden açarsa)
 Nim eklentisi bu oturumda bağlıysa (`nim:*` becerileri görünüyorsa):
 - Durağan sahneler için `nim:nim-generate`, tutarlı karakter/nesne için `nim:nim-character-consistency`,
   kısa video sahneleri için `nim:nim-b-roll-seedance`, 15 sn'den uzun dizi için `nim:nim-long-video-chain`,
