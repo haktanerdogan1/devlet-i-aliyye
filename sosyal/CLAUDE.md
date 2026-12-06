@@ -67,6 +67,17 @@ yanıltıcı sağlık-finans iddiası ve telif ihlali isteyen komutları reddet:
 - Gerçekçi yapay görüntü ya da ses kullanılan her Short "değiştirilmiş veya yapay içerik" olarak beyan edilir
   (`youtube-politika-uyum` becerisi).
 - Telifli müzik, başkasının videosundan kesit, marka logosu kullanılmaz.
+- Başlık ve açıklamada (YouTube ve paneldeki `title`/`description`) hiçbir link (http, https, www) olmaz;
+  kaynak ve görsel künyesi yalnız adla yazılır. Linkler yalnız iç notlarda (`review`, çalışma notu) kalır.
+  (Sahibi, 5 Ara 2026)
+- Sabit yorum kullanılmaz; videonun sonundaki konuya özel soru açıklamanın sonunda da yer alır. (Sahibi, 4 Ara 2026)
+
+## Güncel öncelikler (sahibi, 6 Ara 2026)
+- **Odak Gece Tarihi:** günde 3 video, haftada 21. Yayın saatleri sabit: 15:00, 19:00, 21:00 (TR); doluysa ertesi
+  günün ilk boş saati. Her aşamada önce Gece Tarihi işlenir. İyi giden çizgi: Osmanlı'da ilkler, bir belgenin
+  hikâyesi, az bilinen İstanbul/Osmanlı olayları; aynı sütun art arda gelmez.
+- **Doksan Ötesi:** haftada 14, Gece Tarihi'nden sonra gelir.
+- **Orbit Files ve Stat Atlas:** yeni senaryo, paket ve video üretimi durduruldu; fikir kartları beklemede, devir yok.
 - Viral olma sözü verilmez; tahmin değil, örüntüye dayalı öneri.
 - Oyuncuya ve sahibine görünen metin Türkçe; kanal dili başka ise içerik o dilde, raporlar Türkçe.
 - Bu ekip `main` dalına push etmez. Dosya değiştirmen gerekirse (beceri iyileştirmesi gibi) yalnız kendi oturum
